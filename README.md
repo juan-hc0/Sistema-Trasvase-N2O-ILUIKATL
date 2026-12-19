@@ -22,12 +22,13 @@ Los nodos se comunican de forma inalámbrica con una estación terrena mediante 
 
 | Nodo | Carpeta | Microcontrolador | Función |
 |------|---------|------------------|---------|
+| Estación terrena | [`estacion_terrena_corregido`](estacion_terrena_corregido) | STM32 | Usa dos radios LoRa: el canal 1 (433 MHz) recibe la telemetría de los nodos y el canal 2 (434 MHz) envía los comandos al nodo de relés. Publica por puerto serie una línea CSV unificada que consume la interfaz HMI del operador, y recibe de ella los comandos de accionamiento. |
 | Nodo de relés (actuadores) | [`nodo_reles_esp32`](nodo_reles_esp32) | ESP32 | Recibe comandos de la estación terrena por LoRa (canal 2, 434 MHz) y acciona los relés de las válvulas y el servo de la válvula de llenado. Devuelve el estado real de los actuadores como confirmación. |
 | Nodo 2 — Presión y temperatura | [`nodo2_presion_temp`](nodo2_presion_temp) | STM32 | Mide la presión (transductor analógico) y la temperatura (termopar con MAX6675), envía la telemetría por LoRa y registra los datos en una memoria microSD. |
 | Nodo 3 — Altitud | [`nodo3_altitud`](nodo3_altitud) | ESP32-C3 | Estima la altitud con un sensor BME280 e IMU MPU6050, transmite la telemetría por LoRa y gestiona la salida de activación del paracaídas. |
 
 ## Uso
 
-Cada carpeta contiene un sketch de Arduino (`.ino`) con el mismo nombre que la carpeta, por lo que puede abrirse directamente en el IDE de Arduino. Antes de compilar, selecciona la placa correspondiente a cada nodo (ESP32, STM32 o ESP32-C3) e instala las bibliotecas indicadas en los `#include` de cada archivo (por ejemplo `LoRa`, `ESP32Servo`, `max6675`, `SdFat`, `Adafruit_BME280` y `Adafruit_MPU6050`).
+Cada carpeta contiene un sketch de Arduino (`.ino`) con el mismo nombre que la carpeta, por lo que puede abrirse directamente en el IDE de Arduino. Antes de compilar, selecciona la placa correspondiente a cada nodo (ESP32, STM32 o ESP32-C3; la estación terrena usa STM32) e instala las bibliotecas indicadas en los `#include` de cada archivo (por ejemplo `LoRa`, `ESP32Servo`, `max6675`, `SdFat`, `Adafruit_BME280` y `Adafruit_MPU6050`).
 
 La configuración de radio LoRa (frecuencia, *spreading factor*, ancho de banda, etc.) de cada nodo debe ser idéntica a la del receptor correspondiente en la estación terrena.
